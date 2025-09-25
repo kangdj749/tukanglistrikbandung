@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 import { GlobalToaster } from "@/components/GlobalToaster"
 
 export const metadata: Metadata = {
-  title: "Run For Roots",
-  description: "Run For Roots 2025 in Bandung by Laz GDI and NBL",
+  title: "Tukang Listrik Bandung",
+  description: "Cepat, Rapi, & Terpercaya 24 Jam",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

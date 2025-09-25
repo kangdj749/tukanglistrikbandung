@@ -11,13 +11,11 @@ import TentangKami from "@/components/TentangKami"
 import Testimoni from "@/components/Testimoni"
 import Footer from "@/components/Footer"
 import HybridWhatsAppCTA from "@/components/HybridWhatsAppCTA"
-import PricingSection from "@/components/TiketSection";
-import TimelineSection from "@/components/TimelineSection";
-import RundownSection from "@/components/RundownSection";
-import WhyJoinSection from "@/components/WhyJoinSection";
-import RealisasiSection from "@/components/RealisasiSection";
-import OrganizerSection from "@/components/OrganizerSection";
-import SponsorSection from "@/components/SponsorSection";
+import TrustSection from "@/components/TrustSection";
+import Layanan from "@/components/Layanan";
+import HargaJasa from "@/components/BiayaLayanan";
+import FAQ from "@/components/FAQ";
+import CTA from "@/components/CTA";
 
 
 interface SheetData {
@@ -62,50 +60,43 @@ const LandingPage: React.FC = () => {
           <section id="hero">
             <Hero />
           </section>
-    
-          {/* Tentang Kami */}
-          <section id="tentang">
+
+           {/* Tentang kami */}
+          <section id="timeline">
             <TentangKami />
           </section>
 
-          {/* Organizer */}
-          <section id="organizer">
-            <OrganizerSection />
+          {/* Trust */}
+          <section id="trust">
+            <TrustSection />
           </section>
     
-          {/* Time Line */}
-          <section id="timeline">
-            <TimelineSection />
+          {/* Layanan */}
+          <section id="tentang">
+            <Layanan />
+          </section>
+
+          {/* Harga */}
+          <section id="harga">
+            <HargaJasa />
           </section>
 
           {/* Testimoni */}
-          <section id="rundown">
-            <RundownSection />
+          <section id="testimoni">
+            <Testimoni />
           </section>
 
-          {/* Tiket */}
-          <section id="biaya">
-            <PricingSection />
+          {/* Faq */}
+          <section id="faq">
+            <FAQ />
           </section>
 
-          
-    
-
-          {/* Kenapa */}
-          <section id="kenapa">
-            <WhyJoinSection />
-          </section>
-
-        {/* Realisasi  */}
+        {/* CTA  */}
           <section>
-            <RealisasiSection />
+            <CTA />
           </section>
          
-         {/* Sponsor  */}
-          <section>
-            <SponsorSection />
-          </section>
-         
+                  
           {/* Footer */}
           <Footer />
           {/* WhatsApp CTA hybrid */}

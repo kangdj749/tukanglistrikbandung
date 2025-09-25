@@ -7,13 +7,11 @@ import Image from "next/image"
 
 const navLinks = [
   { name: "Beranda", href: "#hero" },
-  { name: "Tentang Event", href: "#tentang" },
-  { name: "Timeline", href: "#timeline" },
-  { name: "Bentuk Kegiatan", href: "#rundown" },
-  { name: "Biaya", href: "#biaya" },
-  { name: "Kenapa Harus Ikut", href: "#kenapa" },
-  { name: "Realisasi", href: "#realisasi" },
-  
+  { name: "Layanan", href: "#layanan" },
+  { name: "Mengapa Kami", href: "#trust" },
+  { name: "Testimoni", href: "#testimoni" },
+  { name: "FAQ", href: "#faq" },
+  { name: "Kontak", href: "#cta" },
 ]
 
 export default function Navbar() {
@@ -22,22 +20,21 @@ export default function Navbar() {
   return (
     <header className="fixed top-0 left-0 w-full z-50 font-sans">
       {/* Navbar Wrapper */}
-      <div className="backdrop-blur-xl bg-white/80 border-b border-green-100 shadow-sm">
+      <div className="backdrop-blur-xl bg-blue-900/90 border-b border-blue-800 shadow-sm">
         <div className="container mx-auto px-6 md:px-12 flex items-center justify-between h-16">
-          
           {/* Logo + Brand */}
-          <a href="#hero" className="flex items-center gap-3 group">
-            <div className="relative w-9 h-9 md:w-10 md:h-10">
+          <a href="#hero" className="flex items-center gap-2 group">
+            <div className="relative w-9 h-9 md:w-10 md:h-10 flex items-center justify-center rounded-full bg-yellow-400 overflow-hidden">
               <Image
-                src="/RUN_FOR_ROOTS_LOGO_GREEN.png"
-                alt="Logo Run for Roots 2025"
+                src="/logo_tukanglistrikbandung.png" // simpan file logo di public/logo-tlb.png
+                alt="Logo Tukang Listrik Bandung"
                 fill
-                className="object-contain transition-transform duration-300 group-hover:scale-110"
+                className="object-contain p-1"
                 priority
               />
             </div>
-            <span className="text-lg md:text-xl font-bold text-green-700">
-              Run for Roots 2025
+            <span className="text-lg md:text-xl font-bold text-white group-hover:text-yellow-400 transition">
+              Tukang Listrik Bandung
             </span>
           </a>
 
@@ -47,10 +44,10 @@ export default function Navbar() {
               <a
                 key={i}
                 href={link.href}
-                className="relative text-gray-700 hover:text-green-700 transition group"
+                className="relative text-blue-100 hover:text-yellow-400 transition group text-sm font-medium"
               >
                 {link.name}
-                <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-green-600 transition-all duration-300 group-hover:w-full"></span>
+                <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-yellow-400 transition-all duration-300 group-hover:w-full"></span>
               </a>
             ))}
           </nav>
@@ -58,7 +55,7 @@ export default function Navbar() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden text-green-700"
+            className="md:hidden text-yellow-400"
             aria-label="Toggle menu"
           >
             {isOpen ? <X size={26} /> : <Menu size={26} />}
@@ -74,7 +71,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3 }}
-            className="md:hidden bg-white/95 backdrop-blur-xl border-b border-green-100 shadow-lg"
+            className="md:hidden bg-blue-900/95 backdrop-blur-xl border-b border-blue-800 shadow-lg"
           >
             <nav className="flex flex-col p-6 space-y-4">
               {navLinks.map((link, i) => (
@@ -82,7 +79,7 @@ export default function Navbar() {
                   key={i}
                   href={link.href}
                   onClick={() => setIsOpen(false)}
-                  className="text-gray-700 hover:text-green-700 transition text-base font-medium"
+                  className="text-blue-100 hover:text-yellow-400 transition text-base font-medium"
                 >
                   {link.name}
                 </a>

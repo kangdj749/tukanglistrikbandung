@@ -1,62 +1,70 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { MessageCircle } from "lucide-react"
+import { Star } from "lucide-react"
 
-const testimonis = [
+const testimonials = [
   {
-    teks: "Alhamdulillah, ibu saya lebih tenang dirawat di rumah. Perawat Nusa Home Care sangat sabar dan ramah.",
-    nama: "Ibu Lina, Bandung",
+    name: "Andi, Bandung",
+    text: "Pelayanan cepat & rapi. Panggilan darurat tengah malam pun tetap sigap datang.",
+    rating: 5
   },
   {
-    teks: "Anak saya sering kambuh asmanya, tapi sejak ada layanan nebulizer ke rumah, saya tidak panik lagi.",
-    nama: "Pak Yusuf, Cimahi",
+    name: "Sinta, Cimahi",
+    text: "Harga transparan, teknisi ramah & profesional. Sangat direkomendasikan!",
+    rating: 5
   },
+  {
+    name: "Budi, Bandung",
+    text: "Instalasi listrik kantor saya berjalan lancar & hasilnya rapi sekali.",
+    rating: 5
+  }
 ]
 
 export default function Testimoni() {
   return (
     <section
       id="testimoni"
-      className="py-16 bg-gradient-to-b from-green-50 via-white to-green-50"
+      className="py-16 bg-gradient-to-b from-white via-blue-50 to-white"
     >
       <div className="container mx-auto px-6 md:px-12">
-        {/* Judul */}
+        {/* Heading */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          transition={{ duration: 0.7 }}
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <h2 className="text-2xl md:text-3xl font-bold text-green-700 mb-4">
-            Testimoni
+          <h2 className="text-2xl md:text-3xl font-bold text-blue-800 mb-4">
+            Testimoni Pelanggan
           </h2>
-          <p className="text-gray-600 text-base md:text-lg">
-            Cerita nyata dari keluarga yang sudah merasakan layanan Nusa Home Care.
+          <p className="text-gray-600 max-w-2xl mx-auto">
+            Apa kata pelanggan tentang jasa listrik kami di Bandung.
           </p>
         </motion.div>
 
         {/* Grid Testimoni */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-          {testimonis.map((item, i) => (
+        <div className="grid md:grid-cols-3 gap-6">
+          {testimonials.map((item, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: i * 0.2 }}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
               viewport={{ once: true }}
-              className="bg-white border border-green-100 rounded-2xl shadow-sm hover:shadow-md p-6 md:p-8 flex flex-col space-y-4 transition-all hover:-translate-y-1"
+              className="bg-white border border-blue-100 rounded-2xl shadow-sm hover:shadow-md transition-all hover:-translate-y-1 p-6"
             >
-              <div className="flex items-start gap-3">
-                <MessageCircle className="w-6 h-6 text-green-600 mt-1" />
-                <p className="text-gray-700 text-base md:text-lg leading-relaxed">
-                  “{item.teks}”
-                </p>
+              <div className="flex items-center gap-1 mb-3">
+                {[...Array(item.rating)].map((_, idx) => (
+                  <Star
+                    key={idx}
+                    className="w-5 h-5 text-yellow-500 fill-yellow-500"
+                  />
+                ))}
               </div>
-              <span className="text-sm md:text-base font-semibold text-green-700 self-end">
-                – {item.nama}
-              </span>
+              <p className="text-gray-700 mb-4 leading-relaxed">"{item.text}"</p>
+              <p className="text-sm font-semibold text-blue-800">- {item.name}</p>
             </motion.div>
           ))}
         </div>

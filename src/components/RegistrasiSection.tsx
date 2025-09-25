@@ -4,24 +4,23 @@ import { useState } from "react"
 import { useForm, SubmitHandler } from "react-hook-form"
 import { z } from "zod"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { Loader2 } from "lucide-react"
+import { Loader2, Zap } from "lucide-react"
 import { toast } from "sonner"
 
 // ====== Validasi Zod ======
 const formSchema = z.object({
   nama: z.string().min(2, "Nama minimal 2 karakter"),
-  email: z.string().email("Format email tidak valid"),
   nohp: z.string().min(8, "Nomor HP terlalu pendek").regex(/^[0-9+]+$/, "Hanya angka atau tanda +"),
-  lari: z.enum(["2K", "5K", "10K"]),
-  jersey: z.string().min(1, "Wajib pilih ukuran jersey"),
-  pembayaran: z.string().min(1, "Wajib pilih metode pembayaran"),
+  alamat: z.string().min(10, "Alamat terlalu singkat"),
+  layanan: z.string().min(1, "Wajib pilih layanan"),
+  catatan: z.string().optional(),
 })
 type FormValues = z.infer<typeof formSchema>
 
-// ====== Ganti URL sesuai WebApp GAS kamu ======
+// Ganti URL WebApp Google Script kamu
 const GOOGLE_SCRIPT_URL =
-  "https://script.google.com/macros/s/AKfycbxImpoFR8GhxARL-MWZMlXXUxYuSSDGYL_EnMuCN_K6X3nd7pdRMkPuI2-7kqDhbjOX/exec"
-const WHATSAPP_ADMIN = "6281322817712" // WA panitia
+  "https://script.google.com/macros/s/AKfycbyydvP4SfGpOL-QRMsF0iO5hQNVrzFQquLtqoSmLbrwJlO9XeMgBFXx8tCRdE-dl28/exec"
+const WHATSAPP_ADMIN = "62818212902" // WA teknisi
 
 export default function RegistrasiSection() {
   const [submitting, setSubmitting] = useState(false)
@@ -40,37 +39,34 @@ export default function RegistrasiSection() {
     setSubmitting(true)
 
     try {
-      // 1) Simpan ke Google Sheets
+      // Kirim ke Google Sheet
       const res = await fetch(GOOGLE_SCRIPT_URL, {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: new URLSearchParams(data as any),
       })
-
       if (!res.ok) throw new Error("Gagal simpan ke Google Sheets")
 
-      // 2) success toast (sonner)
-      toast.success("Registrasi berhasil ✅", {
-        description: "Anda akan diarahkan ke WhatsApp...",
+      toast.success("Pemesanan berhasil ⚡", {
+        description: "Anda akan diarahkan ke WhatsApp teknisi...",
       })
 
-      // 3) Redirect ke WhatsApp
+      // Redirect ke WhatsApp
       setTimeout(() => {
         const msg = [
-          "Halo Panitia Run for Roots 2025 🌱, saya ingin mendaftar:",
+          "Halo Tukang Listrik Bandung ⚡, saya ingin memesan layanan:",
           `Nama: ${data.nama}`,
-          `Email: ${data.email}`,
           `No HP: ${data.nohp}`,
-          `Kategori Lari: ${data.lari}`,
-          `Ukuran Jersey: ${data.jersey}`,
-          `Metode Pembayaran: ${data.pembayaran}`,
+          `Alamat: ${data.alamat}`,
+          `Jenis Layanan: ${data.layanan}`,
+          data.catatan ? `Catatan: ${data.catatan}` : "",
         ].join("\n")
 
         window.location.href = `https://wa.me/${WHATSAPP_ADMIN}?text=${encodeURIComponent(msg)}`
       }, 1500)
     } catch (err) {
       console.error(err)
-      toast.error("Registrasi Gagal ❌", {
+      toast.error("Pemesanan Gagal ❌", {
         description: "Terjadi kesalahan saat mengirim data. Coba lagi ya 🙏",
       })
     } finally {
@@ -79,12 +75,26 @@ export default function RegistrasiSection() {
   }
 
   return (
-    <section id="registrasi" className="py-20 px-4 bg-gradient-to-b from-green-50 via-white to-green-50">
-      <div className="w-full max-w-md  mx-auto">
-        <div className="bg-white rounded-3xl shadow-lg border border-green-100 p-6 md:p-10">
-          <h2 className="text-3xl font-bold text-green-700 text-center">Form Registrasi Peserta</h2>
+    <section
+      id="registrasi"
+      className="relative py-20 px-4 bg-gradient-to-b from-blue-900 via-blue-800 to-blue-900"
+    >
+      {/* Overlay Radial Glow */}
+      <div className="absolute inset-0 -z-10 opacity-20 bg-[radial-gradient(circle_at_center,rgba(255,255,0,0.3),transparent_70%)]" />
+
+      {/* Ikon dekorasi listrik */}
+      <Zap className="absolute top-10 left-10 text-yellow-400 opacity-40 animate-pulse w-6 h-6" />
+      <Zap className="absolute bottom-12 right-10 text-yellow-300 opacity-30 animate-bounce w-8 h-8" />
+
+      <div className="w-full max-w-lg mx-auto">
+        <div className="bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border border-yellow-200 p-6 md:p-10">
+          <h2 className="text-3xl font-extrabold text-blue-900 text-center drop-shadow-sm">
+            Form Pemesanan Layanan ⚡
+          </h2>
           <p className="text-sm text-gray-600 text-center mt-2">
-            Lengkapi data di bawah untuk daftar Fun Run. Setelah submit, kamu akan diarahkan ke WhatsApp panitia untuk konfirmasi & pembayaran.
+            Isi data berikut untuk memesan{" "}
+            <span className="font-semibold text-blue-800">tukang listrik Bandung</span>.  
+            Setelah submit, Anda akan diarahkan ke WhatsApp teknisi untuk konfirmasi.
           </p>
 
           <form onSubmit={handleSubmit(handleSubmitForm)} className="mt-8 space-y-6">
@@ -94,47 +104,42 @@ export default function RegistrasiSection() {
               error={errors.nama?.message}
               placeholder="cth: Budi Santoso"
             />
-
-            <FormInput
-              label="Email"
-              type="email"
-              register={register("email")}
-              error={errors.email?.message}
-              placeholder="cth: email@gmail.com"
-            />
-
             <FormInput
               label="No HP / WhatsApp"
               register={register("nohp")}
               error={errors.nohp?.message}
               placeholder="cth: 08123456789"
             />
-
-            <FormSelect
-              label="Kategori Lari"
-              register={register("lari")}
-              error={errors.lari?.message}
-              options={["2K", "5K", "10K"]}
+            <FormInput
+              label="Alamat Lengkap"
+              register={register("alamat")}
+              error={errors.alamat?.message}
+              placeholder="cth: Jl. Merdeka No.10, Bandung"
             />
-
             <FormSelect
-              label="Ukuran Jersey"
-              register={register("jersey")}
-              error={errors.jersey?.message}
-              options={["S", "M", "L", "XL", "XXL"]}
+              label="Jenis Layanan"
+              register={register("layanan")}
+              error={errors.layanan?.message}
+              options={[
+                "Instalasi listrik rumah",
+                "Instalasi kantor/toko",
+                "Perbaikan listrik",
+                "Service MCB",
+                "Pemasangan stop kontak/lampu",
+                "Konsultasi instalasi",
+              ]}
             />
-
-            <FormSelect
-              label="Metode Pembayaran"
-              register={register("pembayaran")}
-              error={errors.pembayaran?.message}
-              options={["Transfer Bank", "E-Wallet (OVO/Gopay/Dana)", "Cash Onsite"]}
+            <FormTextArea
+              label="Catatan Tambahan (Opsional)"
+              register={register("catatan")}
+              error={errors.catatan?.message}
+              placeholder="cth: Tolong bawa tangga untuk pasang lampu di plafon tinggi"
             />
 
             <button
               type="submit"
               disabled={submitting}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-green-600 text-white font-semibold py-3 hover:bg-green-700 transition disabled:opacity-60 disabled:cursor-not-allowed"
+              className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-yellow-500 hover:bg-yellow-400 text-blue-900 font-bold py-3 shadow-lg hover:scale-105 transition disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {submitting ? (
                 <>
@@ -142,7 +147,7 @@ export default function RegistrasiSection() {
                   Mengirim...
                 </>
               ) : (
-                "Daftar Sekarang"
+                "⚡ Pesan Layanan Sekarang"
               )}
             </button>
           </form>
@@ -156,12 +161,12 @@ export default function RegistrasiSection() {
 function FormInput({ label, register, error, type = "text", placeholder }: any) {
   return (
     <div>
-      <label className="block text-sm font-medium text-gray-700 mb-1">{label}</label>
+      <label className="block text-sm font-medium text-blue-900 mb-1">{label}</label>
       <input
         type={type}
         {...register}
         placeholder={placeholder}
-        className="w-full rounded-xl border border-green-200 px-4 py-2.5 outline-none focus:ring-2 focus:ring-green-500 bg-white"
+        className="w-full rounded-xl border border-blue-300 px-4 py-2.5 outline-none focus:ring-2 focus:ring-yellow-400 bg-white"
       />
       {error && <p className="mt-1 text-sm text-red-500">{error}</p>}
     </div>
@@ -171,10 +176,10 @@ function FormInput({ label, register, error, type = "text", placeholder }: any) 
 function FormSelect({ label, register, error, options }: any) {
   return (
     <div>
-      <label className="block text-sm font-medium text-gray-700 mb-1">{label}</label>
+      <label className="block text-sm font-medium text-blue-900 mb-1">{label}</label>
       <select
         {...register}
-        className="w-full rounded-xl border border-green-200 px-4 py-2.5 outline-none focus:ring-2 focus:ring-green-500 bg-white"
+        className="w-full rounded-xl border border-blue-300 px-4 py-2.5 outline-none focus:ring-2 focus:ring-yellow-400 bg-white"
       >
         <option value="">-- Pilih {label} --</option>
         {options.map((opt: string) => (
@@ -183,6 +188,21 @@ function FormSelect({ label, register, error, options }: any) {
           </option>
         ))}
       </select>
+      {error && <p className="mt-1 text-sm text-red-500">{error}</p>}
+    </div>
+  )
+}
+
+function FormTextArea({ label, register, error, placeholder }: any) {
+  return (
+    <div>
+      <label className="block text-sm font-medium text-blue-900 mb-1">{label}</label>
+      <textarea
+        {...register}
+        placeholder={placeholder}
+        rows={3}
+        className="w-full rounded-xl border border-blue-300 px-4 py-2.5 outline-none focus:ring-2 focus:ring-yellow-400 bg-white"
+      />
       {error && <p className="mt-1 text-sm text-red-500">{error}</p>}
     </div>
   )

@@ -6,16 +6,16 @@ import { ChevronDown } from "lucide-react"
 
 const faqs = [
   {
-    q: "Apakah bisa pesan layanan mendadak?",
-    a: "Bisa. Tim kami siap datang sesuai kebutuhan Anda, bahkan untuk kondisi urgent."
+    q: "Apakah melayani panggilan darurat tengah malam?",
+    a: "Ya, kami siap melayani 24 jam di wilayah Bandung."
   },
   {
-    q: "Apakah alat yang digunakan steril?",
-    a: "Ya, semua alat selalu dalam kondisi steril dan sesuai standar medis."
+    q: "Apakah ada garansi pekerjaan?",
+    a: "Ada, garansi 7 hari untuk pekerjaan yang kami kerjakan."
   },
   {
-    q: "Apakah melayani di luar Bandung?",
-    a: "Fokus utama Bandung & sekitarnya, tapi bisa menjangkau area lain sesuai permintaan."
+    q: "Bisa melayani proyek instalasi besar?",
+    a: "Bisa, tim kami berpengalaman menangani rumah, kantor, hingga ruko."
   }
 ]
 
@@ -29,7 +29,7 @@ export default function FAQ() {
   return (
     <section
       id="faq"
-      className="py-16 bg-gradient-to-b from-white via-green-50 to-white"
+      className="py-16 bg-gradient-to-b from-white via-blue-50 to-white"
     >
       <div className="container mx-auto px-6 md:px-12">
         {/* Heading */}
@@ -40,11 +40,11 @@ export default function FAQ() {
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <h2 className="text-2xl md:text-3xl font-bold text-green-700 mb-4">
+          <h2 className="text-2xl md:text-3xl font-bold text-blue-800 mb-4">
             FAQ
           </h2>
           <p className="text-gray-600 max-w-2xl mx-auto">
-            Pertanyaan yang sering diajukan seputar layanan Nusa Home Care.
+            Pertanyaan yang sering diajukan seputar layanan listrik kami di Bandung.
           </p>
         </motion.div>
 
@@ -53,15 +53,15 @@ export default function FAQ() {
           {faqs.map((item, i) => (
             <div
               key={i}
-              className="border border-green-100 rounded-2xl bg-white shadow-sm overflow-hidden"
+              className="border border-blue-100 rounded-2xl bg-white shadow-sm overflow-hidden"
             >
               <button
                 onClick={() => toggleFAQ(i)}
-                className="w-full flex justify-between items-center text-left px-6 py-4 text-green-700 font-medium focus:outline-none"
+                className="w-full flex justify-between items-center text-left px-6 py-4 text-blue-800 font-medium focus:outline-none"
               >
                 {item.q}
                 <ChevronDown
-                  className={`w-5 h-5 text-green-600 transition-transform duration-300 ${
+                  className={`w-5 h-5 text-yellow-600 transition-transform duration-300 ${
                     openIndex === i ? "rotate-180" : ""
                   }`}
                 />
